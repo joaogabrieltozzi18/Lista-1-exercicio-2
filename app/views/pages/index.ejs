@@ -1,33 +1,85 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista 1 exemplo 02</title>
+    <title>Lista 1 Exercício 2</title>
+
+    <style>
+
+        .erro{
+            border: 2px solid red;
+        }
+
+        span{
+            color: red;
+        }
+
+    </style>
+
 </head>
 <body>
- 
-    <h1>Classificação de Nadadores</h1>
-   
-    <form action="/semana" method="post">
-        <label for="semana">Digite o dia da semana:</label> <br>
-        <input type="text" name="semana" id="semana" value="<%= valores.semana %>"> <br>
-        <button type="submit">classificar</button>
-     </form>
- 
-    <%
-     if(resultado){
-        // com dados de retorno
-        %>
-        <h2>Categoria: <%= resultado.semana %></h2>
-        <%
-     }else{
-        //sem dados de retorno
-        %>
-            <h2>Não temos retorno</h2>
-        <%
-     }
-    %>
- 
- 
+
+<%
+
+    let erroValidacao = { diasemana: "" };
+    let msgErro = { diasemana: "" };
+
+    if(erros){
+
+        erros.errors.forEach(function(erro){
+
+            if(erro.path == "diasemana"){
+
+                erroValidacao.diasemana = "erro";
+                msgErro.diasemana = erro.msg;
+
+            }
+
+        });
+
+    }
+
+%>
+
+<h1>Classificação Dia da Semana</h1>
+
+<form action="/classificar" method="post">
+
+    <label for="diasemana">
+        Digite um número de 1 a 7:
+    </label>
+
+    <br>
+
+    <input
+        type="text"
+        name="diasemana"
+        id="diasemana"
+        value="<%= valores.diasemana %>"
+        class="<%= erroValidacao.diasemana %>"
+    >
+
+    <span><%= msgErro.diasemana %></span>
+
+    <br><br>
+
+    <button type="submit">
+        Classificar
+    </button>
+
+</form>
+
+<hr>
+
+<% if(resultado){ %>
+
+    <h2>Dia da Semana: <%= resultado.categoria %></h2>
+
+<% } else { %>
+
+    <h2>Nenhuma classificação realizada.</h2>
+
+<% } %>
+
 </body>
 </html>
